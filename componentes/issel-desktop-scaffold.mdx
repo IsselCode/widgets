@@ -34,13 +34,13 @@ const IsselDesktopScaffold({
 | Parámetro | Tipo | Requerido | Default | Descripción |
 | --- | --- | --- | --- | --- |
 | `key` | `Key?` | No | `null` | Identidad del widget en el árbol Flutter. |
-| `caption` | `Widget` | Sí | `—` |  |
-| `child` | `Widget` | Sí | `—` |  |
-| `sidebar` | `Widget?` | No | `null` |  |
-| `sidebarOpen` | `bool` | No | `false` |  |
-| `onSidebarClose` | `VoidCallback?` | No | `null` |  |
-| `edgeToEdge` | `bool` | No | `false` |  |
-| `config` | `IsselDesktopConfig` | No | `const IsselDesktopConfig()` |  |
+| `caption` | `Widget` | Sí | `—` | Barra superior; usa `config.captionHeight` en el modo normal. |
+| `child` | `Widget` | Sí | `—` | Área de contenido; en modo normal queda debajo de la caption. |
+| `sidebar` | `Widget?` | No | `null` | Menú lateral opcional; suele componerse con `IsselNavigationPane`. |
+| `sidebarOpen` | `bool` | No | `false` | Estado de apertura controlado por la app. Requiere que se suministre `sidebar`. |
+| `onSidebarClose` | `VoidCallback?` | No | `null` | Solicita el cierre al pulsar el botón en modo ancho o la barrera en modo superpuesto. |
+| `edgeToEdge` | `bool` | No | `false` | Extiende el contenido a toda la ventana, superpone la caption en la parte superior y omite el sidebar y la barrera. |
+| `config` | `IsselDesktopConfig` | No | `const IsselDesktopConfig()` | Define ancho del sidebar, altura de caption, breakpoint y duración de animación. |
 
 ## Ejemplo
 
@@ -68,10 +68,11 @@ Widget desktopScaffoldExample(
 
 ## Comportamiento y límites
 
-- El padre necesita ancho y alto finitos. El modo normal reserva config.captionHeight una vez.
-- En ancho amplio el sidebar abierto reduce el ancho del contenido. En ancho estrecho se superpone con ModalBarrier.
-- sidebarOpen es controlado por la app. onSidebarClose debe actualizar ese estado; no se cierra por sí solo.
-- edgeToEdge superpone caption y omite sidebar/barrera. Protege controles interactivos debajo de la barra.
+- El padre necesita ancho y alto finitos. El modo normal reserva `config.captionHeight` una vez.
+- En ancho igual o mayor a `sidebarBreakpoint`, el sidebar abierto reduce el ancho del contenido. El panel anima su ancho con `config.animationDuration` y `Curves.easeOutCubic`.
+- Por debajo del breakpoint, el sidebar se superpone al contenido bajo la caption y su ancho queda limitado al de la ventana. `ModalBarrier` recibe el callback de cierre si existe.
+- Cambia `sidebarOpen` al atender `onSidebarClose`. La selección de un destino y la apertura del panel son estados de la app.
+- Con `edgeToEdge`, deja libre de controles interactivos el área que cubre la caption.
 - Configura la misma altura en caption y config. El menú y las rutas del producto siguen siendo responsabilidad de la app.
 
-Para ejemplos con estado y composición completos, consulta [componentes reutilizables](/ejemplos/componentes-reutilizables) y [formularios](/guia/formularios-y-estados).
+Consulta los ejemplos de [shell adaptable y drawer en Windows](/guia/escritorio).

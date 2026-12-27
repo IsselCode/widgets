@@ -1,6 +1,28 @@
 # Escritorio y adaptación móvil
 
-## Tres responsabilidades visuales
+Organiza tu aplicación en secciones como Productos, Movimientos y Configuración. Resalta la sección activa y muestra dónde está la persona en la barra superior. Puedes mantener el menú visible mientras cambia de sección o cerrarlo para dejar más espacio al contenido.
+
+## Drawer en Windows
+
+En una ventana amplia, el menú puede quedar anclado junto al contenido. Por ejemplo, puedes recorrer el inventario mientras tienes visibles las demás secciones.
+
+![En una ventana amplia, el menú de Inventario queda junto a la tabla y resalta Productos.](../images/escritorio-menu-anclado.png)
+
+En una ventana estrecha, el menú puede abrirse sobre el contenido debajo de la barra. Puedes mantenerlo abierto al cambiar de sección y ofrecer el cierre al tocar fuera.
+
+![En una ventana estrecha, el menú de Inventario se superpone a la tabla y conserva Productos seleccionado.](../images/escritorio-menu-superpuesto.png)
+
+### Abrir un detalle y volver
+
+Desde Productos puedes abrir el detalle de un artículo y ofrecer **Volver** en la barra. Al regresar al listado, Productos vuelve a ser la página visible, con su selección y su ruta en la barra. La app puede conservar el estado de apertura del menú durante ese recorrido.
+
+En un teléfono puedes usar el menú deslizable de Flutter para elegir una sección y cerrarlo al seleccionar. La pantalla adapta el contenido al ancho disponible.
+
+## Integrar el shell
+
+Consulta la composición que más se acerque a tu app. El [shell adaptable](#shell-reutilizable-completo) incluye un menú para escritorio y móvil. La [integración con rutas](#mantener-la-barra-al-navegar) mantiene la barra al cambiar de pantalla.
+
+### Tres responsabilidades visuales
 
 | Zona | Contenido |
 | --- | --- |
@@ -10,20 +32,24 @@
 
 El shell pertenece a la composición global o a presentación de la feature Issel. Las vistas de negocio componen su contenido y reutilizan el shell. En una app que ya tenga uno, integra el módulo sin reconstruir toda la raíz.
 
-## Defaults
+<a id="defaults"></a>
+
+### Valores predeterminados
 
 | Propiedad de `IsselDesktopConfig` | Valor inicial |
 | --- | --- |
-| `sidebarWidth` | 190. |
-| `captionHeight` | 32, mínimo 28. |
-| `sidebarBreakpoint` | 900, mayor que el ancho del sidebar. |
+| `sidebarWidth` | 190 px lógicos. |
+| `captionHeight` | 32 px lógicos, con un mínimo de 28. |
+| `sidebarBreakpoint` | 900 px lógicos. Debe superar el ancho del sidebar. |
 | `animationDuration` | 180 ms. |
 
-El shell utiliza `Curves.easeOutCubic`. En ancho amplio, abrir menú reduce el área del contenido; cerrarlo recupera el espacio. Por debajo del breakpoint el propio scaffold superpone el menú con barrera modal. La app puede elegir utilizar `Scaffold` y Drawer en móvil, como el ejemplo siguiente. Un breakpoint describe ancho disponible, no la plataforma del dispositivo.
+`IsselDesktopScaffold` recibe el menú como `sidebar` y la app controla su apertura con `sidebarOpen`. Con un ancho igual o mayor al breakpoint, el sidebar ocupa espacio junto al contenido y anima su ancho con `Curves.easeOutCubic`. Si pasas `onSidebarClose`, aparece un botón de cierre en el borde del panel.
 
-## Shell reutilizable completo
+Por debajo del breakpoint, el mismo sidebar se superpone al contenido bajo la caption. Con `onSidebarClose`, tocar la barrera modal llama a ese callback. Actualiza `sidebarOpen` en el callback para cerrar el panel. El breakpoint se calcula con el ancho disponible en el shell.
 
-Este shell sustituye secciones en su propia área de contenido; la selección y los breadcrumbs describen la sección realmente mostrada. Recibe los widgets del producto y no introduce rutas en dominio. Para una app con router, deriva la selección de ese router y cambia el destino mediante su API.
+### Shell reutilizable completo
+
+Este ejemplo cambia secciones mediante `IndexedStack`. Con ancho amplio usa `IsselDesktopScaffold` y mantiene el sidebar abierto al elegir un destino. En ancho estrecho usa `Scaffold` y el `Drawer` de Flutter de 260 px lógicos, que cierra al seleccionar. Ambas composiciones reutilizan [`IsselNavigationPane`](../referencia/widgets/issel-navigation-pane.md).
 
 <!-- dart-file: lib/commons/widgets/documentation_shell.dart -->
 ```dart
@@ -96,7 +122,8 @@ class _DocumentationShellState extends State<DocumentationShell> {
               child: Builder(
                   builder: (drawerContext) => _pane(
                         width: 260,
-                        afterSelection: () => Navigator.of(drawerContext).pop(),
+                        afterSelection: () =>
+                            Scaffold.of(drawerContext).closeDrawer(),
                       )),
             ),
           ),
@@ -122,13 +149,6 @@ class _DocumentationShellState extends State<DocumentationShell> {
             IsselBreadcrumbItem(label: widget.app.config.title),
             IsselBreadcrumbItem(label: _title),
           ]),
-          actions: [
-            IsselCaptionButton(
-              icon: const Icon(Icons.palette_outlined),
-              tooltip: 'Configurar apariencia',
-              onPressed: () => setState(() => _selectedId = 'appearance'),
-            ),
-          ],
         ),
         child: content,
       );
@@ -149,7 +169,63 @@ class _DocumentationShellState extends State<DocumentationShell> {
 }
 ```
 
-Muestra `DocumentationShell(app: app, overview: overviewWidget, components: galleryWidget)` en la raíz. Los argumentos `overviewWidget` y `galleryWidget` son contenido real del consumidor. El shell retiene la instancia de cada sección con `IndexedStack`; en una app grande decide si necesitas mantener esas vistas montadas o liberar sus controladores al salir.
+Muestra `DocumentationShell(app: app, overview: overviewWidget, components: galleryWidget)` en la raíz. `IndexedStack` mantiene las secciones montadas al cambiar la selección dentro de una misma composición. Si sus datos deben sobrevivir al cambio entre `Scaffold` e `IsselDesktopScaffold`, guarda ese estado por encima del `LayoutBuilder`.
+
+## Mantener la barra al navegar
+
+Monta un único `IsselDesktopScaffold` alrededor del navegador desde `MaterialApp.builder`. La barra y el estado del menú permanecen montados al cambiar de ruta. Conserva el mismo shell en ventanas estrechas para usar el sidebar superpuesto del paquete. La app controla la apertura y pasa `sidebarOpen` al scaffold.
+
+| Acción | Estado del menú y de la ruta |
+| --- | --- |
+| Elegir otra sección | Conserva `sidebarOpen`. Si hay una sección raíz, consérvala con un predicado de `pushAndRemoveUntil` y vuelve a ella al elegirla en el menú. |
+| Elegir la sección activa | Conserva el panel y la ruta actual sin insertar otra entrada en la pila. |
+| Abrir un detalle o un paso | Añade la ruta sobre su sección y muestra Volver como control de navegación de la caption. Conserva el id de la sección para resaltar el destino correspondiente. |
+| Volver del detalle | Usa `goBack()` para respetar `PopScope`. Al regresar, restablece el breadcrumb y el control de menú de la sección según el estado del panel. |
+| Abrir un diálogo | Conserva el destino visible. Suspende las acciones de la app y de navegación mientras el diálogo esté activo y mantén disponibles los controles de ventana. |
+
+Si existen varias secciones, incluye Configuración como un destino del menú. Cuando la app usa una barra sin menú de secciones, el engrane puede abrir Configuración como ruta secundaria con regreso a la vista de origen. Conecta `IsselThemeSelector` al tema de la app y guarda las preferencias de inicio maximizado o confirmación al cerrar si las ofrece el producto.
+
+Entrega a `IsselNavigationPane` un `selectedId` derivado de la ruta y nombres estables en `RouteSettings`. Marca por separado sección y detalle para elegir el control de navegación de la barra. La app puede observar la página que queda arriba al abrir o cerrar una ruta. Consulta la [guía de navegación](06-navegacion.md).
+
+### Transiciones de ruta
+
+Aplica una transición de escala y fundido a las rutas Material de Windows en ambos temas. Crea el controlador y el observador una vez en la raíz de la app. Usa `buildShell` para colocar el navegador recibido en `IsselDesktopScaffold.child`.
+
+<!-- dart-file: lib/doc_samples/windows_navigation_app.dart -->
+```dart
+import 'package:flutter/material.dart';
+import 'package:issel_code_widgets/issel_code_widgets.dart';
+
+ThemeData withWindowsRouteTransitions(ThemeData theme) => theme.copyWith(
+      pageTransitionsTheme: PageTransitionsTheme(
+        builders: {
+          ...theme.pageTransitionsTheme.builders,
+          TargetPlatform.windows: const ZoomPageTransitionsBuilder(),
+        },
+      ),
+    );
+
+Widget windowsNavigationApp({
+  required IsselAppController app,
+  required NavigatorObserver routeObserver,
+  required Widget home,
+  required Widget Function(BuildContext, Widget navigator) buildShell,
+}) =>
+    AnimatedBuilder(
+      animation: app,
+      builder: (context, child) => MaterialApp(
+        navigatorKey: app.navigation.navigatorKey,
+        navigatorObservers: [routeObserver],
+        theme: withWindowsRouteTransitions(app.theme.lightTheme),
+        darkTheme: withWindowsRouteTransitions(app.theme.darkTheme),
+        themeMode: app.theme.themeMode,
+        home: home,
+        builder: (context, navigator) => buildShell(context, navigator!),
+      ),
+    );
+```
+
+La transición se aplica al contenido al entrar y al volver. Para un fundido sin escala, configura un `PageTransitionsBuilder` de Windows en ambos temas. Respeta la preferencia de reducir movimiento en la transición de contenido y en la duración de la animación del sidebar.
 
 ## Altura de caption y contenido completo
 
@@ -176,10 +252,14 @@ IsselDesktopCaption(
 )
 ```
 
-`windowAdapter` es un adaptador de presentación del producto. El kit no importa `window_manager` ni `snap_layouts`, no inicializa plugins y no minimiza, maximiza o cierra ventanas por sí mismo. Si se necesitan esas acciones, consulta la API de los plugins instalados y ejecútalos sólo en plataformas compatibles.
+`windowAdapter` pertenece a la app y conecta las operaciones nativas a los espacios de la caption. En Windows, inicializa `window_manager` antes de mostrar la ventana. Toma 1280 × 720 px lógicos como referencia de tamaño inicial y fija un mínimo que mantenga usable la vista más exigente. Si usas una caption propia, oculta la barra nativa al configurar los controles de minimizar, maximizar, restaurar y cerrar.
+
+Si integras `snap_layouts`, actualiza la región del botón de maximizar después del layout y cuando cambien la geometría o la escala de pantalla. Convierte el rectángulo a píxeles físicos con `MediaQuery.devicePixelRatioOf(context)`.
 
 La caption deja acciones y controles fuera del área arrastrable; el título queda dentro cuando usas `dragAreaBuilder`. Si el título contiene breadcrumbs interactivos, comprueba que arrastre y pulsación no compitan. Conserva listeners del estado de maximización, inicialización fuera de `build` y liberación al cerrar. Una ejecución web verifica composición, pero no prueba estos controles nativos.
 
 ## Casos que conviene comprobar
 
-Comprueba menú abierto/cerrado, móvil con Drawer y modo `edgeToEdge`, además de títulos largos, cambio de tema, destinos deshabilitados y acción de copiar. Si el producto usa router, comprueba que el pop de un detalle actualice selección y breadcrumbs; el cambio de sección local de este ejemplo no ofrece sincronización automática de rutas.
+- Selecciona una sección distinta y luego la misma con el drawer anclado y superpuesto. Comprueba que siga abierto y que no se duplique la ruta.
+- Abre un detalle, confirma que la caption ofrece Volver y regresa a la sección. Revisa la selección, los breadcrumbs, el control de menú y la transición en los dos temas.
+- Prueba el `Drawer` móvil, los destinos deshabilitados y el modo `edgeToEdge`. En Windows nativo, prueba también los tamaños de ventana, el arrastre y los controles nativos.

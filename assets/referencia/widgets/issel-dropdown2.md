@@ -1,6 +1,6 @@
 # IsselDropdown2
 
-Dropdown integrado con FormField<T> para validar una selección.
+Selector desplegable con validación de formulario.
 
 **Categoría:** Formularios. **Uso:** Selección obligatoria o validada dentro de Form.
 

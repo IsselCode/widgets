@@ -29,12 +29,12 @@ const IsselNavigationPane({
 | Parámetro | Tipo | Requerido | Default | Descripción |
 | --- | --- | --- | --- | --- |
 | `key` | `Key?` | No | `null` | Identidad del widget en el árbol Flutter. |
-| `items` | `List<IsselNavigationItem>` | Sí | `—` |  |
-| `selectedId` | `String?` | Sí | `—` |  |
-| `onSelected` | `ValueChanged<String>` | Sí | `—` |  |
-| `header` | `Widget?` | No | `null` |  |
-| `footer` | `Widget?` | No | `null` |  |
-| `width` | `double` | No | `190` |  |
+| `items` | `List<IsselNavigationItem>` | Sí | `—` | Destinos del menú. Usa un id estable y distinto para cada destino. |
+| `selectedId` | `String?` | Sí | `—` | Id que se resalta. Pasa `null` para dejar el menú sin selección. |
+| `onSelected` | `ValueChanged<String>` | Sí | `—` | Entrega el id pulsado, incluso si ya estaba seleccionado. |
+| `header` | `Widget?` | No | `null` | Contenido fijo por encima de la lista, como la marca. |
+| `footer` | `Widget?` | No | `null` | Contenido fijo al pie, como una acción de sesión. |
+| `width` | `double` | No | `190` | Ancho solicitado en píxeles lógicos. Debe ser positivo. |
 
 ## Ejemplo
 
@@ -63,10 +63,9 @@ Widget navigationPaneExample(
 
 ## Comportamiento y límites
 
-- items utiliza IsselNavigationItem con id, label, icon y enabled. selectedId puede ser null.
-- La app recibe un id desde onSelected y decide destino. El pane no guarda selección independiente ni rutas.
-- Incluye Expanded/ListView y requiere alto finito. width debe corresponder a config.sidebarWidth en escritorio.
-- La selección utiliza primary/onPrimary; las opciones restantes son transparentes sobre surface. enabled: false deshabilita la acción.
-- header/footer admiten widgets del producto. La app controla permisos y visibilidad, no sólo disponibilidad visual.
+- Cada `IsselNavigationItem` contiene `id`, `label`, `icon` y `enabled`. Con `enabled: false`, el destino deja de recibir pulsaciones.
+- Actualiza `selectedId` a partir del estado de navegación o del índice de sección. La app interpreta `onSelected` y decide si hay un cambio de ruta o un cierre de panel.
+- La lista de destinos se desplaza y necesita alto finito. Haz coincidir `width` con `config.sidebarWidth` cuando el panel se use en `IsselDesktopScaffold`.
+- La selección utiliza `primary` y `onPrimary`. Las demás opciones son transparentes sobre `surface`.
 
-Para ejemplos con estado y composición completos, consulta [componentes reutilizables](../../ejemplos/03-componentes-reutilizables.md) y [formularios](../../guia/08-formularios-y-estados.md).
+Consulta cómo sincronizar la selección en la [guía de navegación](../../guia/06-navegacion.md) y cómo integrar el [drawer en Windows](../../guia/07-escritorio.md#drawer-en-windows).

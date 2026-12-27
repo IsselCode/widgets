@@ -45,7 +45,7 @@ Las pruebas cubren enlaces, código protegido y el ciclo de generación. La vali
 
 ## Fuentes
 
-Las nueve guías y los logos proceden de los assets iniciales. Los ejemplos, las fichas y las capturas se incorporaron desde la documentación local del paquete. El sitio y su generación son autosuficientes: no necesitan rutas del equipo del autor.
+Los archivos en `assets/` reúnen las guías, fichas, ejemplos, capturas y logos que se utilizan en el sitio. El generador resuelve los recursos dentro del proyecto.
 
 La validación de este proyecto comprueba la plataforma de documentación. La skill se utiliza como referencia de contenido; el sitio no ejecuta Flutter. Para usar el paquete, elige un SDK moderno y valida la combinación: no se establece un mínimo que no se haya probado.
 

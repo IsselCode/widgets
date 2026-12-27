@@ -14,6 +14,7 @@ const routes = new Map([
 ]);
 
 test('normaliza enlaces entre guías y rutas reubicadas conservando query y hash', () => {
+  assert.equal(normalizeLink('/quickstart#elige-tu-siguiente-paso', 'assets/guia/01-introduccion.md', routes), '/quickstart#elige-tu-siguiente-paso');
   assert.equal(normalizeLink('02-instalacion.md#agregar-el-paquete', 'assets/guia/01-introduccion.md', routes), '/guia/instalacion#agregar-el-paquete');
   assert.equal(normalizeLink('../../../../../Desktop/issel_code_widgets/docs/ejemplos/01-primera-app.md?lang=es#arranque', 'assets/guia/01-introduccion.md', routes), '/ejemplos/primera-app?lang=es#arranque');
   assert.equal(normalizeLink('../../../../../Desktop/issel_code_widgets/docs/images/desktop-light-v4.png', 'assets/guia/01-introduccion.md', routes), '/assets/images/desktop-light-v4.png');

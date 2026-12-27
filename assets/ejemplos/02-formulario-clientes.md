@@ -507,7 +507,7 @@ class _CustomersDemoAppState extends State<CustomersDemoApp> {
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
     animation: _app,
-    builder: (_, _) => MaterialApp(
+    builder: (context, child) => MaterialApp(
       title: _app.config.title,
       theme: _app.theme.lightTheme,
       darkTheme: _app.theme.darkTheme,

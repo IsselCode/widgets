@@ -1,104 +1,45 @@
 ---
-title: "Construye tu app Flutter con piezas que ya encajan"
+title: "Qué puedes crear con Issel Code Widgets"
 sidebarTitle: "Inicio"
-description: "Issel Code Widgets reúne controles, formularios, tema y navegación en un paquete Flutter. Su skill ayuda al agente a convertir tus instrucciones en pantallas completas con esas piezas."
+description: "Componentes Flutter para crear formularios, mostrar datos y organizar aplicaciones de escritorio con la apariencia de tu proyecto."
 mode: "wide"
 ---
 
 <div className="issel-home-intro">
-  <div className="issel-home-tags">
-    <span>Paquete Flutter</span>
-    <span>Skill para tu agente</span>
+  <div className="issel-home-preview">
+    <img src="/assets/images/desktop-light-v4.png" width={1585} height={992} alt="Interfaz de clientes con menú lateral, una tabla con filtros y un formulario de edición." />
+    <p className="issel-home-caption">Un directorio de clientes con filtros y edición en la misma pantalla.</p>
   </div>
-  <p className="issel-home-lead">Dedica tu tiempo a lo que hace tu aplicación. Reutiliza una base para capturar datos, mantener la apariencia y conectar tus pantallas.</p>
-  <div className="issel-home-actions">
-    <a className="issel-home-primary" href="/quickstart">Probar el paquete <span aria-hidden="true">→</span></a>
-    <a className="issel-home-secondary" href="/guia/uso-de-la-skill">Empezar con la skill <span aria-hidden="true">→</span></a>
+  <div className="issel-home-goals" role="navigation" aria-label="Qué quieres crear">
+    <a href="/guia/formularios-y-estados">
+      <span className="issel-home-goal-title">Crear formularios</span>
+      <span>Captura datos, valida campos y muestra errores de guardado.</span>
+    </a>
+    <a href="/guia/datos-y-filtros">
+      <span className="issel-home-goal-title">Mostrar datos</span>
+      <span>Organiza registros en tablas, agrega filtros e indica cuándo están cargando.</span>
+    </a>
+    <a href="/guia/escritorio">
+      <span className="issel-home-goal-title">Organizar una app de escritorio</span>
+      <span>Organiza secciones con un menú lateral y conserva la sección activa al volver de un detalle.</span>
+    </a>
+    <a href="/guia/tema-y-configuracion">
+      <span className="issel-home-goal-title">Adaptar la apariencia</span>
+      <span>Usa tus colores y tipografía. Ofrece tema claro, oscuro o del sistema.</span>
+    </a>
   </div>
 </div>
 
-## Dos herramientas que trabajan juntas
-
-<Columns cols={2}>
-  <Card title="El paquete que importas" icon="blocks" href="/referencia/componentes" className="issel-product-card">
-    `issel_code_widgets` es una biblioteca de componentes para Flutter. Usa sus botones, campos, selectores, tablas y piezas de escritorio en tu aplicación. Comparte el tema y la navegación entre tus pantallas.
-  </Card>
-  <Card title="La skill que guía al agente" icon="terminal" href="/guia/uso-de-la-skill" className="issel-product-card">
-    `issel-code-widgets` es una guía de trabajo para tu agente de programación. Describe la pantalla que necesitas; la skill le indica cómo elegir los componentes, organizar la feature y resolver sus estados.
-  </Card>
-</Columns>
-
-Puedes programar directamente con el paquete o acompañarlo con la skill. Tu proyecto conserva sus datos, reglas de negocio y servicios.
-
-## Empieza con código o con una idea
-
-<Tabs>
-  <Tab title="Usa un componente">
-    Importa el paquete y conecta la acción a tu aplicación.
-
-    ```dart
-    import 'package:flutter/material.dart';
-    import 'package:issel_code_widgets/issel_code_widgets.dart';
-
-    Widget saveButton(VoidCallback onSave) => IsselButton(
-      text: 'Guardar cambios',
-      onTap: onSave,
-    );
-    ```
-
-    Explora la [referencia de componentes](/referencia/componentes) para ver propiedades, ejemplos y comportamiento.
-  </Tab>
-  <Tab title="Describe tu pantalla">
-    Con la skill instalada en tu agente, comienza con una petición como esta.
-
-    ```text
-    $issel-code-widgets
-    Crea una pantalla de clientes con nombre, correo y estado.
-    Usa el repositorio de clientes de mi proyecto.
-    Valida los campos y muestra carga, error y confirmación al guardar.
-    Adapta la pantalla a escritorio y móvil.
-    ```
-
-    La skill guía la implementación con las APIs del proyecto. Consulta cómo [instalarla y utilizarla](/guia/uso-de-la-skill).
-  </Tab>
-</Tabs>
-
-## Una base que puedes llevar a más pantallas
+## Llévalo a tu proyecto
 
 <Columns cols={3}>
-  <Card title="Formularios con una estructura común" icon="text-cursor-input" href="/guia/formularios-y-estados">
-    Combina campos y selectores con validación. Resuelve carga, errores y guardado dentro de tu flujo.
+  <Card title="Agregar el paquete" icon="download" href="/quickstart">
+    Prueba un componente en una app Flutter que ya tengas.
   </Card>
-  <Card title="Una apariencia compartida" icon="palette" href="/guia/tema-y-configuracion">
-    Ajusta colores y tipografía desde la configuración. Usa los modos claro, oscuro y sistema.
+  <Card title="Ver ejemplos completos" icon="layout-template" href="/ejemplos/primera-app">
+    Ejecuta una app de ejemplo o toma un formulario completo como punto de partida.
   </Card>
-  <Card title="Escritorio y móvil" icon="panel-left" href="/guia/escritorio">
-    Compón menú, caption y breadcrumbs. Adapta el contenido al espacio disponible.
+  <Card title="Usar la skill con un agente" icon="terminal" href="/guia/uso-de-la-skill">
+    Guía al agente para integrar el paquete en tu proyecto.
   </Card>
 </Columns>
-
-## Así se ve una interfaz con el kit
-
-Explora estas imágenes de ejemplo. Los controles se combinan en interfaces de clientes, formularios, selección y datos.
-
-<Tabs>
-  <Tab title="Escritorio">
-    <Frame>
-      <img src="/assets/images/desktop-light-v4.png" alt="Ejemplo de interfaz de clientes en escritorio con menú lateral, directorio, filtros y formulario de edición, en tema claro." />
-    </Frame>
-  </Tab>
-  <Tab title="Móvil">
-    <Frame>
-      <img className="issel-mobile-preview" src="/assets/images/mobile-dark.png" alt="Interfaz de ejemplo de Issel Code Widgets en móvil: controles de formulario en una columna con tema oscuro." />
-    </Frame>
-  </Tab>
-</Tabs>
-
-<div className="issel-home-next">
-  <h2>Prueba una pantalla. Hazla tuya.</h2>
-  <p>El ejemplo inicial reúne un formulario, el tema y el arranque de la app. Después puedes continuar con una feature de clientes o describir tu siguiente vista con la skill.</p>
-  <div className="issel-home-actions">
-    <a className="issel-home-primary" href="/ejemplos/primera-app">Abrir la primera app <span aria-hidden="true">→</span></a>
-    <a className="issel-home-secondary" href="/ejemplos/formulario-clientes">Ver el formulario de clientes <span aria-hidden="true">→</span></a>
-  </div>
-</div>

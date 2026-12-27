@@ -1,75 +1,64 @@
 ---
-title: "Tu primera aplicación"
+title: "Agrega Issel Code Widgets a tu app"
 sidebarTitle: "Inicio rápido"
-description: "Prepara una app Flutter, agrega Issel Code Widgets y ejecuta el ejemplo con formulario y selector de tema."
+description: "Integra un componente en tu proyecto Flutter y comprueba que su acción responde como esperas."
 ---
 
-Necesitas Flutter y Git. Usa un SDK moderno y valida la combinación con el paquete.
-Esta documentación no establece un mínimo que no se haya probado.
-Revisa [instalación y compatibilidad](/guia/instalacion) si aún no tienes el entorno preparado.
+Abre tu proyecto Flutter y elige una vista donde puedas probar un componente. Un botón de guardado es un buen primer paso si la pantalla ya tiene esa acción.
 
 <Steps>
-  <Step title="Crea el proyecto">
-    Abre una terminal y crea tu aplicación.
-    ```bash
-    flutter create mi_app
-    cd mi_app
-    ```
-  </Step>
-  <Step title="Agrega el paquete">
-    Añade la dependencia al bloque `dependencies` de `pubspec.yaml`.
-    Usa la dependencia del repositorio del paquete.
+  <Step title="Agrega la dependencia">
+    Añade el paquete dentro del bloque `dependencies` de tu `pubspec.yaml`.
+
     ```yaml
     dependencies:
-      flutter:
-        sdk: flutter
       issel_code_widgets:
         git: https://github.com/IsselCode/issel_code_widgets.git
     ```
-    Resuelve las dependencias.
+
+    Resuelve la dependencia desde la raíz de la app.
+
     ```bash
     flutter pub get
     ```
-    Si tienes una copia local del paquete, puedes usar una [dependencia por ruta](/guia/instalacion).
+
+    Si estás preparando el entorno, consulta [instalación y compatibilidad](/guia/instalacion).
   </Step>
-  <Step title="Configura el arranque y la primera vista">
-    Sigue el ejemplo de [primera aplicación completa](/ejemplos/primera-app).
-    Incluye los archivos, imports y la configuración de `AppIsselController`.
-    La raíz comparte una instancia para el tema y la navegación.
+
+  <Step title="Usa un componente en tu vista">
+    Importa el paquete y conecta el botón a la acción de guardado que usa tu pantalla.
+
+    ```dart
+    import 'package:flutter/material.dart';
+    import 'package:issel_code_widgets/issel_code_widgets.dart';
+
+    Widget saveButton(VoidCallback onSave) => IsselButton(
+          text: 'Guardar cambios',
+          onTap: onSave,
+        );
+    ```
+
+    Coloca `saveButton(onSave)` donde debe aparecer el botón, con el callback real de tu vista. El botón toma su apariencia del tema Flutter que ya utiliza la aplicación.
   </Step>
-  <Step title="Ejecuta y prueba el formulario">
-    Abre la aplicación.
+
+  <Step title="Prueba tu pantalla">
+    Ejecuta la app y abre la vista que cambiaste.
+
     ```bash
     flutter run
     ```
-    Deja vacío el nombre para comprobar la validación.
-    Escribe un valor, guarda y cambia entre los modos claro, oscuro y sistema.
-    Prueba la vista con una ventana amplia y con un ancho móvil.
+
+    Comprueba que **Guardar cambios** ejecuta la acción y que el botón se lee bien con el tema de la app.
   </Step>
 </Steps>
 
-## Usa los imports públicos
-
-En las vistas y la composición de la app, importa Flutter y el catálogo del paquete.
-
-```dart
-import 'package:flutter/material.dart';
-import 'package:issel_code_widgets/issel_code_widgets.dart';
-```
-
-En datos y dominio, importa los resultados y errores desde `issel_core.dart`.
-
-```dart
-import 'package:issel_code_widgets/issel_core.dart';
-```
-
-## Continúa con tu aplicación
+## Elige tu siguiente paso
 
 <Columns cols={2}>
-  <Card title="Un formulario de clientes" icon="clipboard-list" href="/ejemplos/formulario-clientes">
-    Conecta entidad, repositorio, controlador y vista.
+  <Card title="Ejecutar una app de ejemplo" icon="layout-template" href="/ejemplos/primera-app">
+    Reúne un campo con validación, un botón de guardado y un selector de tema en un proyecto Flutter de ejemplo.
   </Card>
-  <Card title="Trabaja con la skill" icon="terminal" href="/guia/uso-de-la-skill">
-    Describe la pantalla y reutiliza las convenciones de tu proyecto.
+  <Card title="Consultar los componentes" icon="blocks" href="/referencia/componentes">
+    Encuentra las opciones disponibles y un ejemplo para cada componente.
   </Card>
 </Columns>

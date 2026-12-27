@@ -2,7 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "Issel Code Widgets",
-  "description": "Documentación en español del paquete Flutter y la skill de Issel Code. Guías, componentes y ejemplos para construir tu aplicación.",
+  "description": "Conoce qué puedes crear con Issel Code Widgets. Guías y ejemplos de formularios, tablas, navegación, escritorio y temas para Flutter.",
   "colors": {
     "primary": "#0F52FF",
     "light": "#6693FF",
@@ -36,27 +36,28 @@
         "tab": "Guías",
         "groups": [
           {
-            "group": "Primeros pasos",
+            "group": "Explorar el paquete",
             "pages": [
               "index",
-              "quickstart",
-              "guia/introduccion",
-              "guia/instalacion"
+              "guia/introduccion"
             ]
           },
           {
-            "group": "Construir tu aplicación",
+            "group": "Qué puedes crear",
             "pages": [
-              "guia/arquitectura",
-              "guia/tema-y-configuracion",
               "guia/formularios-y-estados",
+              "guia/datos-y-filtros",
+              "guia/escritorio",
               "guia/navegacion",
-              "guia/escritorio"
+              "guia/tema-y-configuracion"
             ]
           },
           {
-            "group": "Trabajar con la skill",
+            "group": "Integración",
             "pages": [
+              "quickstart",
+              "guia/instalacion",
+              "guia/arquitectura",
               "guia/uso-de-la-skill"
             ]
           },
@@ -170,7 +171,7 @@
     ],
     "primary": {
       "type": "button",
-      "label": "Empezar",
+      "label": "Agregar a mi app",
       "href": "/quickstart"
     }
   },

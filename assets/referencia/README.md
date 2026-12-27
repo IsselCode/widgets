@@ -2,6 +2,8 @@
 
 El catálogo reúne **32 widgets públicos** y el pintor exportado. En cada ficha puedes consultar el constructor, sus propiedades, un ejemplo y los límites de uso.
 
+Si estás eligiendo qué incluir en tu interfaz, puedes empezar por el resultado que quieres construir. [Formularios](../guia/08-formularios-y-estados.md) · [Datos y filtros](../guia/10-datos-y-filtros.md) · [Escritorio](../guia/07-escritorio.md) · [Apariencia](../guia/05-tema-y-configuracion.md)
+
 Los tipos auxiliares `IsselFilterOption`, `TabSwitcherAlignStates`, `IsselNavigationItem` e `IsselBreadcrumbItem` y las APIs de app/tema/navegación/core se describen en [API transversal](api-transversal.md).
 
 Los ejemplos breves de las fichas reciben datos/callbacks como parámetros. Para ejecutar una pantalla completa empieza en [primera app](../ejemplos/01-primera-app.md).

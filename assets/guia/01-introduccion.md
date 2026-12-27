@@ -1,66 +1,26 @@
-# Qué son Issel Code Widgets y su skill
+# Conoce Issel Code Widgets
 
 ## El paquete
 
-`issel_code_widgets` es un paquete Flutter de Issel Code que aporta controles visuales y mecanismos compartidos para construir aplicaciones. Incluye botones, campos de formulario, selectores, tarjetas, información, tablas, carrusel, cargas y piezas para escritorio. También ofrece configuración centralizada, tema claro/oscuro/sistema, navegación basada en `Navigator` y resultados tipados para datos y dominio.
+Issel Code Widgets es un paquete de componentes Flutter disponible en GitHub. Puedes agregar un campo o una tabla a una app existente, o reunir varias piezas para construir una pantalla completa.
 
-Los controles leen `Theme.of(context)`, por lo que puedes utilizar los temas del paquete o integrarlos con el tema de una aplicación existente. El código del paquete se encuentra en `lib/`; el catálogo principal se importa desde:
+| Si quieres… | El paquete te permite… |
+| --- | --- |
+| Capturar o editar datos | Combinar campos de texto, cantidades, selectores e imágenes y mostrar errores junto a los campos. [Formularios](08-formularios-y-estados.md) |
+| Mostrar un directorio o un inventario | Presentar registros en una tabla, destacar sus estados y ofrecer filtros. [Datos y filtros](10-datos-y-filtros.md) |
+| Organizar varias pantallas | Usar un menú lateral, señalar la sección activa y volver de un detalle al listado. [Escritorio](07-escritorio.md) |
+| Mantener una apariencia común | Reutilizar colores y tipografía y ofrecer temas claro, oscuro y del sistema. [Apariencia](05-tema-y-configuracion.md) |
 
-```dart
-import 'package:issel_code_widgets/issel_code_widgets.dart';
-```
+Tus pantallas siguen usando los datos, las acciones y las reglas de tu proyecto. Puedes incorporar los componentes donde los necesites y compartir el tema y la navegación entre las vistas que los usen.
 
-Sirve para reducir trabajo repetido en interfaces de administración, formularios, configuración, selección de opciones y herramientas de escritorio. La app aporta datos, reglas de negocio, permisos, autenticación y persistencia.
+## Pruébalo en tu aplicación
+
+Puedes agregar el paquete desde su repositorio de GitHub e integrar un solo control para empezar. Si quieres ver cómo se combinan las piezas, ejecuta el ejemplo completo con un formulario y un selector de tema. [Inicio rápido](/quickstart) · [App de ejemplo](../ejemplos/01-primera-app.md)
 
 ## La skill
 
-`issel-code-widgets` es un conjunto de instrucciones y referencias para que un agente construya interfaces usando el paquete y sus convenciones. Su nombre lleva guiones; el nombre de la dependencia Dart lleva guiones bajos.
+Si trabajas con un agente, la skill `issel-code-widgets` le ayuda a elegir componentes e integrarlos en tu proyecto. La dependencia que añade los componentes a Flutter se llama `issel_code_widgets`. [Guía de la skill](03-uso-de-la-skill.md)
 
-La skill describe cómo revisar el proyecto, elegir componentes, distribuir responsabilidades por features, integrar datos, componer el tema y comprobar la interfaz. Está formada por `SKILL.md`, `agents/openai.yaml` y cinco referencias. Es una guía de implementación que el agente lee al trabajar; no se importa desde Dart ni se ejecuta dentro de la aplicación Flutter.
+## Referencia
 
-## Cómo se complementan
-
-| Aspecto | Paquete `issel_code_widgets` | Skill `issel-code-widgets` |
-| --- | --- | --- |
-| Usuario directo | Código de la app Flutter. | Agente que trabaja en el proyecto. |
-| Instalación | Dependencia en `pubspec.yaml`. | Carpeta de skill reconocida por el entorno. |
-| Entrada | Constructores, propiedades y callbacks. | Petición en lenguaje natural y archivos del proyecto. |
-| Resultado | Widgets y tipos que la app utiliza en ejecución. | Cambios de código siguiendo las convenciones descritas. |
-| Configuración | `IsselAppConfig` y configuraciones de tema/escritorio. | Instrucciones y referencias de la skill. |
-| Distribución actual revisada | Repositorio GitHub del paquete. | Carpeta instalada fuera de este repositorio. |
-
-```mermaid
-flowchart LR
-  U[Petición del usuario] --> S[Skill y referencias]
-  S --> A[Agente en el proyecto]
-  P[Paquete Flutter] --> C[Código de la aplicación]
-  A --> C
-  D[API o repositorio del producto] --> C
-  C --> I[Interfaz funcional]
-```
-
-Puedes programar directamente con el paquete sin usar la skill. Cuando trabajas con la skill en una app nueva, ésta establece la estructura por features y concentra los defaults en `AppIsselController`. En una app con arquitectura, router y gestor de estado adoptados, conserva esas decisiones y adapta la funcionalidad solicitada.
-
-## Qué encontrarás en el kit
-
-| Necesidad | Solución habitual |
-| --- | --- |
-| Confirmar una acción | `IsselButton`. |
-| Capturar y validar texto | `IsselTextFormField`. |
-| Elegir entre pocas opciones | `IsselDropdown`, `IsselDropdown2`. |
-| Buscar una opción | `IsselSearchDropdown` y filtrado implementado por la app. |
-| Cambiar un estado o cantidad | `IsselToggleField`, `IsselStepperField`. |
-| Mostrar filtros o dos modos | `IsselFilterBar`, `IsselTabSwitcher`. |
-| Mostrar datos y estados breves | `IsselInfoField`, `IsselInfoField2`, `IsselPill`. |
-| Seleccionar imágenes | `IsselImagePicker`. |
-| Mostrar resultados | `IsselTableWidget` o un listado compuesto por la app. |
-| Esperar una operación | `IsselShimmer`, `IsselCircularProgressIndicator`. |
-| Componer escritorio | `IsselDesktopScaffold`, caption, pane y breadcrumbs. |
-| Cambiar apariencia | `IsselAppController`, `IsselThemeController`, `IsselThemeSelector`. |
-| Comunicar éxito o fallo | `AppResult<T>`, `AppFailure`, `AppException`. |
-
-Elige los widgets según la interacción. Flutter estándar sigue siendo apropiado para layout, scroll, diálogos y controles que el kit no cubre. La [referencia](../../../../../Desktop/issel_code_widgets/docs/referencia/README.md) explica todos los componentes y sus diferencias.
-
-## Primer recorrido sugerido
-
-Instala la dependencia, ejecuta la [primera app](../../../../../Desktop/issel_code_widgets/docs/ejemplos/01-primera-app.md), cambia el tema y prueba un formulario. Después revisa la [skill](03-uso-de-la-skill.md) para describir una vista y sus datos. El [formulario de clientes](../../../../../Desktop/issel_code_widgets/docs/ejemplos/02-formulario-clientes.md) muestra cómo conectar esas piezas en una feature completa.
+Cuando sepas qué quieres incorporar, consulta las opciones y un ejemplo de cada componente. La referencia también cubre la configuración general, el tema y la navegación. [Catálogo de componentes](../referencia/README.md) · [API transversal](../referencia/api-transversal.md)

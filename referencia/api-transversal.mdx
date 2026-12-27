@@ -237,16 +237,16 @@ Si no recibe clave, crea una propia. `navigatorKey` es final. Conecta la misma c
 | API pública | Retorno y parámetros |
 | --- | --- |
 | `isReady` | `bool`; Navigator montado. |
-| `canGoBack` | `bool`; evalúa canPop, sin política PopScope. |
+| `canGoBack` | `bool`. Lee `NavigatorState.canPop()` e incluye historial local como un `Drawer` abierto. Vale `false` antes del montaje. |
 | `navigateTo<T>(Widget page, {RouteSettings? settings, bool fullscreenDialog = false})` | `Future<T?>`; push MaterialPageRoute. |
 | `pushRoute<T>(Route<T> route)` | `Future<T?>`; ruta de la app. |
 | `pushReplacement<T, TO>(Widget page, {TO? result, RouteSettings? settings, bool fullscreenDialog = false})` | `Future<T?>`; completa ruta previa con `TO`. |
 | `pushAndRemoveUntil<T>(Widget page, {RoutePredicate? predicate, RouteSettings? settings, bool fullscreenDialog = false})` | `Future<T?>`; por defecto elimina rutas previas. |
 | `popUntilWidget(Type widgetType)` | `void`; busca nombre derivado del tipo. |
 | `popUntilRoute(String name)` | `void`; busca nombre o conserva la raíz. |
-| `goBack<T>([T? result])` | `Future<bool>`; false en raíz, si hay pila llama maybePop. |
+| `goBack<T>([T? result])` | `Future<bool>`. Si `canPop()` es `false`, devuelve `false`. En otro caso, devuelve el resultado de `maybePop`. |
 
-Las operaciones requieren Navigator montado o lanzan `StateError`. El nombre predeterminado es `runtimeType.toString`; `settings.arguments` se conserva. `goBack: true` puede indicar un retroceso atendido por PopScope que mantuvo la ruta. La [guía de navegación](/guia/navegacion) incluye el ejemplo tipado y explica cuándo utilizar un router.
+Las operaciones requieren un navegador montado o lanzan `StateError`. El nombre predeterminado es `page.runtimeType.toString()` y `settings.arguments` se conserva. `goBack()` devuelve `true` cuando se atiende la solicitud, incluso si `PopScope` mantiene la ruta o se cierra un `Drawer` en la misma página. Consulta el [ejemplo tipado y las reglas de retroceso](/guia/navegacion).
 
 ## AppException
 

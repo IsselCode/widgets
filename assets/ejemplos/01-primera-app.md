@@ -1,10 +1,19 @@
 # Primera aplicación completa
 
-Esta app muestra un campo validado, una acción principal, el selector de tema y una escala tipográfica. Utiliza una configuración centralizada que se puede cambiar durante la ejecución. No añade gestor de estado, router ni backend externos.
+Ejecuta una pantalla completa con un campo validado, un botón de guardado y un selector de tema. Puedes cambiar el modo y la escala tipográfica desde la propia aplicación.
 
 ## Preparación
 
-Crea una app Flutter, agrega la dependencia GitHub siguiendo [instalación](../guia/02-instalacion.md) y ejecuta `flutter pub get`. Después reemplaza el arranque inicial y crea los cuatro archivos siguientes. Los bloques incluyen todos sus imports.
+Crea un proyecto Flutter para probar el ejemplo.
+
+```bash
+flutter create mi_app
+cd mi_app
+```
+
+Agrega la dependencia y ejecuta `flutter pub get`. [Instalación](../guia/02-instalacion.md)
+
+Luego reemplaza el arranque inicial y agrega los archivos del ejemplo en estas ubicaciones.
 
 ```text
 lib/

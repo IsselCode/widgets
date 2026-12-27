@@ -311,13 +311,11 @@ Descartar una respuesta no cancela la petición del repositorio. Si el cliente d
 ## Dropdown validado: cambio desde fuera
 
 ```dart
-// Campos estables de un State:
-final typeFieldKey = GlobalKey<FormFieldState<String>>();
+// Campo de un State:
 String? selectedType;
 
 // Dentro de Form:
 IsselDropdown2<String>(
-  key: typeFieldKey,
   value: selectedType,
   hintText: 'Tipo',
   items: const [DropdownMenuItem(value: 'company', child: Text('Empresa'))],
@@ -325,12 +323,12 @@ IsselDropdown2<String>(
   validator: (value) => value == null ? 'Selecciona un tipo' : null,
 );
 
-// En un callback de la vista, fuera de build:
-setState(() => selectedType = 'company');
-typeFieldKey.currentState?.didChange('company');
+// Métodos del State para seleccionar y limpiar desde otras acciones:
+void selectCompany() => setState(() => selectedType = 'company');
+void clearSelection() => setState(() => selectedType = null);
 ```
 
-El snippet muestra tres lugares del mismo State; no es un archivo independiente. `didChange` actualiza el `FormField`; cambiar sólo `selectedType` no garantiza la sincronización en esta implementación. Si bloqueas el campo con `AbsorbPointer`, revisa también navegación por teclado y foco para tu entorno.
+El fragmento reúne el estado, el campo y los métodos de una misma vista. Al cambiar `value` se actualiza el `FormField`. El callback `onChanged` mantiene `selectedType` al día cuando la persona elige una opción, para que `clearSelection` pueda cambiar ese valor a `null` y mostrar el texto de ayuda.
 
 ## Tabla con ancho mínimo
 

@@ -1,0 +1,26 @@
+---
+title: "Muestra datos y agrega filtros"
+description: "Muestra registros en tablas, agrega filtros y presenta el estado de la consulta."
+sidebarTitle: "Datos y filtros"
+---
+
+Crea un directorio de clientes, un inventario o un listado de pedidos. Puedes comparar registros en una tabla, mostrar un estado de un vistazo y dejar que la persona reduzca los resultados a lo que necesita.
+
+![Directorio de clientes con opciones Todos, Activos y Archivados sobre una tabla de registros.](/assets/images/desktop-light-v4.png)
+
+## Elige cómo presentar los registros
+
+| Si necesitas… | Puedes usar… |
+| --- | --- |
+| Comparar valores en varias columnas | Una tabla con encabezados visibles y filas desplazables. [Tabla](/componentes/issel-table-widget) |
+| Mostrar un estado breve como Activo o Archivado | Una etiqueta destacada en la tabla o junto al nombre. [Etiquetas de estado](/componentes/issel-pill) |
+| Dejar que la persona acote los resultados | Una barra horizontal con filtros como Todos, Activos y Archivados. [Barra de filtros](/componentes/issel-filter-bar) |
+| Indicar que la consulta sigue en curso | Marcadores de carga con la forma del contenido o un indicador de progreso. [Shimmer](/componentes/issel-shimmer) · [Progreso circular](/componentes/issel-circular-progress-indicator) |
+
+La app proporciona los registros y aplica la búsqueda o el filtro seleccionado. Si la consulta termina sin coincidencias, puedes mostrar un mensaje y una acción para limpiar el filtro. Si falla, puedes ofrecer un botón para volver a intentar.
+
+## Usa el espacio disponible
+
+Una tabla funciona bien cuando hay espacio para comparar columnas. Para mostrar los mismos datos en un teléfono, puedes convertir cada registro en una fila con su nombre y su estado. Si las columnas son esenciales, puedes conservar la tabla con desplazamiento horizontal. [Ejemplo de tabla adaptable](/ejemplos/componentes-reutilizables)
+
+El formulario de clientes muestra cómo conectar un listado con la selección de un registro y las acciones de guardado de la app. [Ejemplo completo](/ejemplos/formulario-clientes)

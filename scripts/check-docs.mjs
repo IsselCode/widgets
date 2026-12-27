@@ -44,7 +44,7 @@ export async function checkDocs(root = projectRoot) {
   }
   for (const file of files) {
     const relative = path.relative(root, file).replaceAll('\\', '/');
-    const content = await readFile(file, 'utf8');
+    const content = (await readFile(file, 'utf8')).replaceAll('\r\n', '\n');
     const frontmatter = content.match(/^---\n([^]*?)\n---\n/);
     if (!frontmatter || !/^title:\s*\S/m.test(frontmatter[1]) || !/^description:\s*\S/m.test(frontmatter[1])) {
       errors.push(`${relative}: falta frontmatter con title y description`);

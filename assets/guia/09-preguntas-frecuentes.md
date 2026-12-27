@@ -50,9 +50,9 @@ Debes actualizar `items` en respuesta a `onSearchChanged` o `onSearchSubmitted`.
 
 `maxItemsToShow` limita el número de opciones construidas. Omítelo para permitir todas las coincidencias con scroll. Una búsqueda cerrada puede conservar la consulta externa mientras el campo interno se recrea vacío; define cómo restablecerla.
 
-## Cambiar `value` no actualiza `IsselDropdown2`
+## Cambiar `value` en `IsselDropdown2`
 
-Su valor visible se conserva en `FormFieldState`. Usa una clave de campo y `didChange` desde un callback, o recrea el campo cuando cambies el origen de la selección. Una reconstrucción del padre por sí sola no sincroniza ese estado. `Form.reset` vuelve a su valor inicial.
+`IsselDropdown2` sincroniza los cambios externos de `value` con su `FormFieldState`. Cambiar `value` a `null` limpia la selección y muestra el texto de ayuda. Cuando el padre se reconstruye con el mismo `value`, el campo conserva la selección interna. `FormState.reset()` restablece el valor inicial actual del campo.
 
 ## Poner `onChanged: null` no deshabilita todos los selectores
 
@@ -117,7 +117,7 @@ Conecta `navigation.navigatorKey` a MaterialApp y espera a que el Navigator se m
 
 ## `goBack()` devuelve true y sigo en la pantalla
 
-El resultado significa que la solicitud fue atendida. Un `PopScope` puede impedir retirar la ruta y devolver una petición atendida. `canGoBack` indica pila disponible, no autorización de salida.
+El resultado indica que se atendió la solicitud. La ruta puede seguir visible si un `PopScope` bloqueó la salida o si el retroceso cerró un `Drawer` de Flutter. Usa el tipo de ruta para decidir qué control mostrar en la barra. Consulta la [guía de navegación](06-navegacion.md#retroceso-y-bloqueos).
 
 ## La selección del menú no cambia al volver de un detalle
 

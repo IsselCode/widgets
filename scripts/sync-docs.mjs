@@ -7,14 +7,15 @@ export const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.u
 const posix = path.posix;
 const metadata = {
   recursos: ['Recursos', 'Explora las guías, los ejemplos y la referencia de Issel Code Widgets.'],
-  'guia/introduccion': ['Introducción', 'Conoce el paquete Flutter, la skill y cómo se complementan.'],
-  'guia/instalacion': ['Instalación', 'Agrega el paquete, elige los imports y prepara la skill.'],
+  'guia/introduccion': ['Introducción', 'Conoce qué puedes crear con los componentes Flutter de Issel Code Widgets.'],
+  'guia/instalacion': ['Instalación', 'Agrega Issel Code Widgets a tu proyecto Flutter y prepara su entorno.'],
   'guia/uso-de-la-skill': ['Usar la skill', 'Describe interfaces y aprende el flujo de implementación con la skill.'],
   'guia/arquitectura': ['Arquitectura', 'Organiza features, presentación MVVM, dominio y datos.'],
-  'guia/tema-y-configuracion': ['Tema y configuración', 'Configura paletas, tipografía, superficies y apariencia.'],
-  'guia/navegacion': ['Navegación', 'Gestiona rutas, resultados tipados y retroceso.'],
-  'guia/escritorio': ['Escritorio', 'Compón caption, menú y breadcrumbs con adaptación móvil.'],
-  'guia/formularios-y-estados': ['Formularios y estados', 'Integra validación, selección, carga, errores y guardado.'],
+  'guia/tema-y-configuracion': ['Apariencia', 'Comparte colores y tipografía entre tus pantallas y ofrece modos claro, oscuro y del sistema.'],
+  'guia/navegacion': ['Navegación', 'Abre detalles, vuelve a una sección y recupera selecciones de otras pantallas.'],
+  'guia/escritorio': ['Escritorio', 'Organiza secciones con un menú lateral que se adapta al ancho y conserva el contexto al navegar.'],
+  'guia/formularios-y-estados': ['Formularios', 'Crea formularios con campos, selección, validación y mensajes de guardado.'],
+  'guia/datos-y-filtros': ['Datos y filtros', 'Muestra registros en tablas, agrega filtros y presenta el estado de la consulta.'],
   'guia/preguntas-frecuentes': ['Preguntas frecuentes', 'Resuelve problemas de instalación, layout, estado y navegación.'],
   'ejemplos/primera-app': ['Primera app', 'Construye una aplicación con configuración mutable, tema y controles Issel.'],
   'ejemplos/formulario-clientes': ['Formulario de clientes', 'Conecta entidad, repositorio, controlador y formulario en una feature completa.'],
@@ -58,6 +59,8 @@ export function normalizeLink(href, source, routes) {
   let decoded;
   try { decoded = decodeURIComponent(pathname).replaceAll('\\', '/'); }
   catch { throw new Error(`${source}: enlace con codificación inválida: ${href}`); }
+  // These pages are authored as MDX at the site root and live outside assets.
+  if (decoded === '/' || decoded === '/quickstart') return `${decoded}${suffix}`;
   const relocated = decoded.match(/(?:^|\/)Desktop\/issel_code_widgets\/docs\/(.*)$/i);
   const sourceRelative = source.replaceAll('\\', '/').replace(/^assets\//, '');
   if (relocated) target = relocated[1];

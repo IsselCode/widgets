@@ -1,8 +1,10 @@
 ---
 title: "Instalación y compatibilidad"
-description: "Agrega el paquete, elige los imports y prepara la skill."
+description: "Agrega Issel Code Widgets a tu proyecto Flutter y prepara su entorno."
 sidebarTitle: "Instalación"
 ---
+
+Puedes agregar Issel Code Widgets a un proyecto Flutter existente y empezar con un solo componente. Si quieres probarlo en un proyecto aparte, utiliza la [app de ejemplo](/ejemplos/primera-app).
 
 ## Preparar el entorno
 
@@ -18,28 +20,7 @@ Usa un SDK moderno y valida tu combinación de Flutter, Dart y el paquete. El c�
 
 ## Agregar el paquete a una app
 
-Si empiezas desde cero:
-
-```bash
-flutter create mi_app
-cd mi_app
-```
-
-La skill actual permite usar una copia local del paquete o el repositorio GitHub. Añade una de las siguientes opciones al bloque `dependencies` existente, sin duplicar la clave.
-
-Si tu app y el paquete están en carpetas hermanas, puedes usar una ruta local:
-
-```yaml
-dependencies:
-  flutter:
-    sdk: flutter
-  issel_code_widgets:
-    path: ../issel_code_widgets
-```
-
-La ruta se resuelve desde el `pubspec.yaml` de tu app. Debe apuntar a la raíz real del paquete, que contiene su propio `pubspec.yaml` y `lib/`; una carpeta con sólo documentación no sirve como dependencia. Comprueba sus exports y constructores antes de usar los ejemplos.
-
-Para obtener el paquete desde GitHub:
+Abre el `pubspec.yaml` de tu app y agrega `issel_code_widgets` dentro del bloque `dependencies`.
 
 ```yaml
 dependencies:
@@ -49,7 +30,17 @@ dependencies:
     git: https://github.com/IsselCode/issel_code_widgets.git
 ```
 
-La dependencia Git obtiene el contenido de la rama predeterminada del repositorio. Consulta la sintaxis en la [documentación oficial de dependencias Git de Dart](https://dart.dev/tools/pub/dependencies#git-packages).
+Si estás desarrollando el paquete y tienes ambos proyectos en carpetas hermanas, puedes usar una dependencia local en tu app de prueba.
+
+```yaml
+dependencies:
+  flutter:
+    sdk: flutter
+  issel_code_widgets:
+    path: ../issel_code_widgets
+```
+
+La ruta local se resuelve desde el `pubspec.yaml` de tu app y apunta a la carpeta que contiene el `pubspec.yaml` y el directorio `lib/` del paquete. La dependencia Git utiliza la rama predeterminada del repositorio. [Dependencias Git en Dart](https://dart.dev/tools/pub/dependencies#git-packages)
 
 Resuelve las dependencias:
 
@@ -81,34 +72,13 @@ import 'package:issel_code_widgets/issel_code_widgets.dart';
 
 ## Preparar la skill
 
-Puedes [descargar `issel-code-widgets.rar`](https://drive.google.com/file/d/1snwVDyBfQbcI2YjTy6ZxMRkMZ6xNErgV/view?usp=sharing) y extraer la carpeta completa de la skill en la ruta indicada a continuación.
-
-Obtén la carpeta completa de la skill de su distribuidor y conserva esta estructura:
-
-```text
-issel-code-widgets/
-  SKILL.md
-  agents/openai.yaml
-  references/
-    arquitectura.md
-    componentes.md
-    configuracion-issel.md
-    escritorio.md
-    patron-visual.md
-```
-
-En Codex, la documentación oficial consultada permite skills locales por proyecto en `.agents/skills/` y personales en `~/.agents/skills/`. Coloca allí la carpeta completa. Invócala con `$issel-code-widgets` o selecciónala mediante `/skills`; si no aparece tras un cambio, reinicia Codex. Otros hosts pueden usar su propio mecanismo de descubrimiento. [Guía oficial de skills](https://learn.chatgpt.com/docs/build-skills).
-
-Dos copias de la skill con el mismo nombre pueden tener instrucciones diferentes: comprueba el origen de la seleccionada.
+Si vas a integrar el paquete con un agente, puedes preparar la skill en su entorno. [Descarga e instalación de la skill](/guia/uso-de-la-skill#descargar-la-skill)
 
 ## Primera verificación
 
-Ejecuta la [primera app](/ejemplos/primera-app) y confirma lo siguiente:
+Abre la pantalla que modificaste y comprueba que el componente se muestra y responde a su acción. Si compartes el tema, prueba Claro y Oscuro. Si agregaste navegación, abre un detalle y verifica que puedes volver al destino esperado.
 
-1. El código importa el barrel público y renderiza controles Issel.
-2. El modo cambia entre sistema, claro y oscuro.
-3. La raíz utiliza la clave de navegación del mismo controlador de app.
-4. Los recursos externos que tu pantalla use están configurados.
+Puedes recorrer estos pasos en la [app de ejemplo](/ejemplos/primera-app).
 
 El paquete utiliza `auto_size_text`, `file_picker` y `shimmer`. Sus widgets de imágenes locales requieren assets declarados por la app; las fuentes y los plugins nativos de ventana también pertenecen a la app. Consulta las [recetas de integración](/ejemplos/recetas).
 

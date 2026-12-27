@@ -1,5 +1,15 @@
 # Usar la skill Issel Code Widgets
 
+La skill ayuda a tu agente a elegir componentes, conectar las acciones y adaptar la pantalla a la estructura que ya utiliza tu app.
+
+## Descargar la skill
+
+Descarga el archivo y extrae la carpeta `issel-code-widgets` completa. [Descargar `issel-code-widgets.rar`](https://drive.google.com/file/d/1snwVDyBfQbcI2YjTy6ZxMRkMZ6xNErgV/view?usp=sharing)
+
+En Codex, coloca la carpeta en `.agents/skills/` del proyecto o en `~/.agents/skills/` para usarla en varios proyectos. Conserva `SKILL.md`, `agents/openai.yaml` y `references/` dentro de la carpeta. Después puedes invocarla con `$issel-code-widgets` o elegirla en `/skills`. [Guía oficial de skills](https://learn.chatgpt.com/docs/build-skills)
+
+La descarga incluye la referencia de escritorio basada en PPG Trazabilidad. El sitio también muestra cómo integrar un drawer que se mantiene abierto al cambiar de sección en Windows. [Drawer en Windows](07-escritorio.md#drawer-en-windows)
+
 ## Describir el resultado
 
 Con la skill disponible en tu entorno, escribe una petición que describa la pantalla, sus acciones y sus datos:
@@ -17,10 +27,6 @@ No necesitas repetir MVVM, la jerarquía de superficies ni la lista de widgets. 
 
 La skill se activa si la invocas, si pides `issel_code_widgets` o si solicitas explícitamente el estilo Issel. Su descripción excluye proyectos Flutter sin relación con Issel. Una vez activa, sus instrucciones se aplican a la tarea, respetando tus requisitos y las convenciones adoptadas en la app.
 
-## Descargar la skill
-
-[Descarga `issel-code-widgets.rar`](https://drive.google.com/file/d/1snwVDyBfQbcI2YjTy6ZxMRkMZ6xNErgV/view?usp=sharing) y extrae la carpeta `issel-code-widgets` en `.agents/skills/` del proyecto o en tu carpeta personal de skills. Después invócala con `$issel-code-widgets`.
-
 ## Qué hace el agente
 
 | Paso | Acción | Resultado esperado |
@@ -32,13 +38,14 @@ La skill se activa si la invocas, si pides `issel_code_widgets` o si solicitas e
 | 5 | Implementa estado, validación, acciones, selección y adaptación. | Pantalla funcional con carga, vacío y error. |
 | 6 | Formatea, analiza, verifica comportamiento y revisa visualmente si puede ejecutarla. | Cambios comprobables y límites explícitos. |
 
-Si falta la dependencia, la skill pide agregarla desde una copia local disponible o desde GitHub y resolverla antes de escribir UI. La copia local debe ser el paquete real, con `pubspec.yaml` y `lib/`. Si el paquete instalado no exporta los componentes necesarios, se debe explicar la incompatibilidad y detener la implementación dependiente. Una apariencia parecida o usar sólo `IsselColors` no demuestra integración: la vista utiliza componentes reales del barrel público.
+Cuando el agente agrega el paquete a una app, puede declararlo desde el repositorio Git oficial. Comprueba que resuelva la dependencia y use los componentes públicos para construir la pantalla. [Instalación del paquete](02-instalacion.md#agregar-el-paquete-a-una-app)
 
 ## Responsabilidades por tipo de proyecto
 
 | Situación | Comportamiento de la skill |
 | --- | --- |
 | App nueva o primer módulo del esqueleto `flutter create` | Estructura por features; configuración en `AppIsselController`; navegación Issel con Navigator. |
+| App nueva de Windows | Shell alrededor del navegador, barra de ventana desde el arranque y un destino funcional de Configuración. |
 | App con estructura y estado adoptados | Conserva arquitectura, router y gestor de estado. |
 | Modificación visual puntual | Ajusta composición y componentes dentro del alcance solicitado. |
 | Feature con reglas compartidas o coordinación compleja | Evoluciona esa feature a `full` cuando se justifica. |
@@ -54,7 +61,7 @@ Si falta la dependencia, la skill pide agregarla desde una copia local disponibl
 | `references/configuracion-issel.md` | Fachada mutable, tema, propiedad de instancias y feedback. |
 | `references/patron-visual.md` | Superficies, jerarquía, espaciado y adaptación. |
 | `references/componentes.md` | Elección funcional de controles y restricciones. |
-| `references/escritorio.md` | Shell, menú, navegación y adaptadores de plataforma. |
+| `references/escritorio.md` | Barra de la aplicación, menú lateral, navegación y controles de ventana. |
 | `agents/openai.yaml` | Nombre visible y prompt predeterminado del selector. |
 
 `agents/openai.yaml` contiene metadatos de interfaz de la skill. El patrón de escritorio está descrito en la referencia y puede utilizarse sin disponer del proyecto PPG Trazabilidad citado allí.
@@ -121,7 +128,9 @@ y conserva sus colores y su brillo.
 $issel-code-widgets
 Crea un panel de inventario para escritorio con menú de Productos y Movimientos,
 breadcrumbs y acciones de tema. En móvil usa Drawer y contenido en una columna.
-El detalle de un producto debe permitir volver sin alterar la selección del menú.
+En Windows conserva el drawer abierto al elegir una sección, también cuando
+está superpuesto. Al abrir un detalle muestra Volver y conserva la sección
+seleccionada al regresar.
 Reutiliza el router actual y el adaptador de ventana ya instalado.
 ```
 

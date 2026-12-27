@@ -1,4 +1,10 @@
-# Formularios, selección y estados
+# Crea formularios con validación
+
+Crea pantallas de registro, edición o configuración con campos de texto, selectores, cantidades e imágenes. Puedes mostrar qué dato falta junto al campo y dar una indicación cuando la app está guardando.
+
+![Formulario para editar un cliente con un selector de plan y un aviso debajo del campo de correo.](../images/formulario-validacion.png)
+
+Para elegir entre pocas opciones, puedes usar un selector desplegable. Si la lista es larga, ofrece búsqueda. Para una cantidad con límites, puedes usar un contador con pasos enteros o decimales. La app decide las reglas de validación y conecta el botón de guardado a sus datos. [Formulario de clientes completo](../ejemplos/02-formulario-clientes.md)
 
 ## Construir un formulario
 

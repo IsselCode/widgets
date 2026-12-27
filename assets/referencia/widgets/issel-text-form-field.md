@@ -1,6 +1,6 @@
 # IsselTextFormField
 
-Campo de texto integrado con FormField<String> y un TextField interno.
+Campo para texto, correo o contraseña con validación de formulario.
 
 **Categoría:** Formularios. **Uso:** Texto, correo, contraseña y entrada multilínea con validación explícita.
 

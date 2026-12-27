@@ -1,12 +1,14 @@
 ---
 title: "Navegación con IsselNavigationService"
-description: "Gestiona rutas, resultados tipados y retroceso."
+description: "Abre detalles, vuelve a una sección y recupera selecciones de otras pantallas."
 sidebarTitle: "Navegación"
 ---
 
+Abre el detalle de un registro y vuelve a su sección. También puedes abrir un selector y recuperar el resultado en el formulario que lo pidió, o llevar a la persona a la pantalla de acceso al cerrar sesión. La barra y el menú pueden reflejar en qué sección está. [Menú de escritorio](/guia/escritorio#drawer-en-windows)
+
 ## Conectar el servicio
 
-`IsselNavigationService` encapsula la pila imperativa de `Navigator` mediante una clave estable. `IsselAppController.navigation` ya proporciona una instancia; conéctala a `MaterialApp.navigatorKey`, como en la [primera app](/ejemplos/primera-app), y reutilízala desde presentación.
+`IsselNavigationService` encapsula la pila imperativa de `Navigator` mediante una clave estable. Reutiliza `IsselAppController.navigation` desde presentación y asigna `app.navigation.navigatorKey` a `MaterialApp.navigatorKey`. Consulta la [primera app](/ejemplos/primera-app).
 
 También puedes construir un servicio directamente si tu composición lo requiere:
 
@@ -34,9 +36,9 @@ MaterialApp(
 | `popUntilRoute(String name)` | Retrocede hasta nombre de ruta; conserva la raíz si no lo encuentra. |
 | `popUntilWidget(Type type)` | Busca el nombre derivado del tipo; no una identidad de objeto Widget. |
 | `goBack<T>([T? result])` | Solicita retroceso con `maybePop`; respeta `PopScope`. |
-| `canGoBack` | Indica pila disponible debajo; no evalúa bloqueos de `PopScope`. |
+| `canGoBack` | Lee `NavigatorState.canPop()` y vale `false` antes de montar el navegador. Incluye el historial local de la ruta. |
 
-Las operaciones que crean `MaterialPageRoute` admiten `settings` y `fullscreenDialog`. Si no envías nombre, el servicio usa `page.runtimeType.toString()`. Para productos con metadatos de ruta, configura nombres explícitos.
+Las operaciones que crean `MaterialPageRoute` admiten `settings` y `fullscreenDialog`. Si no envías nombre, el servicio usa `page.runtimeType.toString()`. Define nombres explícitos para identificar secciones y detalles. Conserva el id de la sección en los metadatos de sus detalles, por ejemplo en `RouteSettings.arguments`. Con un nombre explícito, usa `popUntilRoute(nombre)` para volver a ese destino.
 
 ## Resultado tipado completo
 
@@ -122,17 +124,37 @@ navigation.pushAndRemoveUntil<void>(
 );
 ```
 
-Si reseteas la pila, la nueva ruta pasa a ser raíz y el retroceso devuelve `false`. No esperes un Future de navegación para ejecutar tareas que deban suceder mientras la ruta permanece abierta.
+Al limpiar toda la pila, la nueva ruta pasa a ser la raíz. Con esa sola ruta y sin historial local, `goBack` devuelve `false`. Ejecuta las tareas que deban suceder mientras la ruta permanece abierta sin esperar el futuro de navegación, que se completa al cerrarla.
 
 ## Retroceso y bloqueos
 
-`goBack` devuelve si la solicitud fue atendida. Un `PopScope(canPop: false)` puede atenderla y conservar la ruta, por lo que **`true` no significa siempre que se haya retirado una pantalla**. Para decidir si el botón Volver debe aparecer, utiliza la pila real; para confirmar salida con datos sin guardar, la política pertenece a la vista y su `PopScope`.
+`goBack` comprueba `canPop()` y, si es posible, solicita el retroceso mediante `maybePop()`. Al devolver `true`, la solicitud quedó atendida. Un `PopScope(canPop: false)` puede atenderla y conservar la ruta. Para confirmar la salida con cambios pendientes, combina `goBack()` con el `PopScope` de la vista. Reserva `popUntilRoute` para saltos de pila deliberados, ya que Flutter implementa `popUntil` mediante llamadas a `pop()`.
 
-En móvil una raíz con Drawer puede mostrar hamburguesa y una ruta secundaria retroceso. En escritorio abrir/cerrar menú y volver son acciones distintas. No deduzcas retroceso sólo por presencia de Drawer o de un sidebar.
+Un `Drawer` de Flutter abierto añade historial local. En ese caso, `canGoBack` puede ser `true` en la raíz y `goBack()` puede cerrar sólo el drawer. En móvil, muestra el control de menú en la raíz y Volver en una ruta secundaria. En escritorio, decide el control de la barra según el tipo de ruta y el estado del sidebar. Consulta [Drawer en Windows](/guia/escritorio#drawer-en-windows).
 
 ## Router, selección y URLs
 
-El kit no sincroniza automáticamente menú ni breadcrumbs con la pila. Deriva `selectedId` de la ruta activa mediante el router existente o un `NavigatorObserver` de la app. Un estado de selección que cambia sólo al tocar el menú queda desactualizado al hacer pop, reemplazar o recibir navegación externa.
+`onSelected` entrega el id elegido a la app. La ruta activa determina `selectedId` y los breadcrumbs. Con `Navigator`, registra un `NavigatorObserver` estable en `MaterialApp.navigatorObservers` y usa `didChangeTop` para leer `RouteSettings` tras abrir, cerrar o reemplazar una ruta. Actualiza la sección al cambiar la página y conserva la selección cuando se abre un diálogo sobre ella. Consulta [`IsselNavigationPane`](/componentes/issel-navigation-pane).
+
+
+```dart
+import 'package:flutter/material.dart';
+
+class NavigationPageObserver extends NavigatorObserver {
+  NavigationPageObserver(this.onPageChanged);
+
+  final ValueChanged<RouteSettings> onPageChanged;
+
+  @override
+  void didChangeTop(Route<dynamic> topRoute, Route<dynamic>? previousTopRoute) {
+    if (topRoute is PageRoute<dynamic>) {
+      onPageChanged(topRoute.settings);
+    }
+  }
+}
+```
+
+El observador entrega los metadatos de la página al shell. Si el callback va a reconstruir el shell durante el montaje del navegador, aplaza el cambio con `WidgetsBinding.instance.addPostFrameCallback` y comprueba `mounted` antes de llamar a `setState`.
 
 Cuando necesites URLs, deep links o pila declarativa, conserva o elige el router adecuado al producto. `IsselNavigationService` no ofrece enrutamiento web ni parseo de URLs. La [guía oficial de navegación Flutter](https://docs.flutter.dev/ui/navigation) explica la elección entre Navigator y Router.
 

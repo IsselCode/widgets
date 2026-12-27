@@ -1,54 +1,47 @@
 # Documentación de Issel Code Widgets
 
-Esta documentación explica el paquete Flutter `issel_code_widgets` y la skill `issel-code-widgets`, desde la primera instalación hasta la composición de formularios, navegación y aplicaciones de escritorio. Incluye ejemplos que se pueden copiar y una referencia de los componentes públicos.
+Usa esta página para encontrar guías de interfaz, ejemplos de Flutter y recursos de integración de Issel Code Widgets.
 
-## Ruta para empezar
+## Qué puedes crear
 
-1. [Qué son el paquete y la skill](guia/01-introduccion.md).
-2. [Instalación y compatibilidad](guia/02-instalacion.md).
-3. [Primera aplicación completa](../../../../Desktop/issel_code_widgets/docs/ejemplos/01-primera-app.md).
-4. [Usar la skill con lenguaje natural](guia/03-uso-de-la-skill.md).
-5. [Elegir un componente](../../../../Desktop/issel_code_widgets/docs/referencia/README.md).
-
-## Guías
-
-| Página | Qué aprenderás |
+| Objetivo | Guía |
 | --- | --- |
-| [Introducción](guia/01-introduccion.md) | Qué aporta cada herramienta y cuándo utilizarla. |
-| [Instalación](guia/02-instalacion.md) | Dependencia local o GitHub, imports y preparación de la skill. |
-| [Skill](guia/03-uso-de-la-skill.md) | Flujo de trabajo, instrucciones y ejemplos de peticiones. |
-| [Arquitectura](guia/04-arquitectura.md) | Features, MVVM, dominio, datos y evolución a `full`. |
-| [Tema y configuración](guia/05-tema-y-configuracion.md) | Paletas, tipografía, superficies y cambios durante la ejecución. |
-| [Navegación](guia/06-navegacion.md) | Rutas, resultados tipados, reemplazos y retroceso. |
-| [Escritorio](guia/07-escritorio.md) | Shell, caption, menú, breadcrumbs y adaptación móvil. |
-| [Formularios y estados](guia/08-formularios-y-estados.md) | Validación, selección, carga, errores y ciclo de vida. |
+| Capturar datos y validar campos | [Formularios](guia/08-formularios-y-estados.md) |
+| Mostrar registros y filtrarlos | [Datos y filtros](guia/10-datos-y-filtros.md) |
+| Organizar secciones en una ventana | [Escritorio](guia/07-escritorio.md) |
+| Abrir un detalle y volver a la sección | [Navegación](guia/06-navegacion.md) |
+| Compartir colores, tipografía y modos de tema | [Apariencia](guia/05-tema-y-configuracion.md) |
+
+## Integración
+
+| Página | Contenido |
+| --- | --- |
+| [Inicio rápido](/quickstart) | Incorpora un componente en tu app actual. |
+| [Instalación](guia/02-instalacion.md) | Entorno, dependencia e imports públicos. |
+| [Arquitectura](guia/04-arquitectura.md) | Presentación, dominio y datos. |
 
 ## Ejemplos y componentes compuestos
 
 | Página | Contenido |
 | --- | --- |
-| [Primera app](../../../../Desktop/issel_code_widgets/docs/ejemplos/01-primera-app.md) | Arranque, configuración mutable y pantalla con tema. |
-| [Formulario de clientes](../../../../Desktop/issel_code_widgets/docs/ejemplos/02-formulario-clientes.md) | Feature completa con entidad, repositorio de demostración, controlador y vista. |
-| [Componentes reutilizables](../../../../Desktop/issel_code_widgets/docs/ejemplos/03-componentes-reutilizables.md) | Superficies, página responsive, estados, búsqueda, tabla y acciones de guardado. |
-| [Recetas de integración](../../../../Desktop/issel_code_widgets/docs/ejemplos/04-recetas.md) | Imágenes, assets, fuentes, búsqueda remota y diálogos. |
-| [Referencia por componente](../../../../Desktop/issel_code_widgets/docs/referencia/README.md) | Constructor, propiedades, comportamiento, ejemplo y límites de cada widget. |
+| [Primera app](ejemplos/01-primera-app.md) | Arranque, configuración mutable y pantalla con tema. |
+| [Formulario de clientes](ejemplos/02-formulario-clientes.md) | Feature completa con entidad, repositorio de demostración, controlador y vista. |
+| [Componentes reutilizables](ejemplos/03-componentes-reutilizables.md) | Superficies, página adaptable, estados, búsqueda, tabla y acciones de guardado. |
+| [Recetas de integración](ejemplos/04-recetas.md) | Imágenes, assets, fuentes, búsqueda remota y diálogos. |
+| [Referencia por componente](referencia/README.md) | Constructor, propiedades, comportamiento, ejemplo y límites de cada widget. |
 
 ## Referencias transversales
 
 | Página | Contenido |
 | --- | --- |
-| [API de app, tema, navegación y core](../../../../Desktop/issel_code_widgets/docs/referencia/api-transversal.md) | Tipos y métodos públicos que no son widgets. |
+| [API de app, tema, navegación y core](referencia/api-transversal.md) | Tipos y métodos públicos que no son widgets. |
 | [Créditos y licencias](referencia/creditos.md) | Autoría, uso y licencias de los paquetes externos utilizados por `issel_code_widgets`. |
 | [Preguntas frecuentes y soluciones](guia/09-preguntas-frecuentes.md) | Problemas de instalación, layout, sincronización y navegación. |
 
 ## Descargar la skill
 
-Descarga la skill `issel-code-widgets` para usarla con Codex:
+Si quieres usar el paquete con un agente, consulta la [descarga e instalación de la skill](guia/03-uso-de-la-skill.md#descargar-la-skill).
 
-[Descargar `issel-code-widgets.rar`](https://drive.google.com/file/d/1snwVDyBfQbcI2YjTy6ZxMRkMZ6xNErgV/view?usp=sharing)
+## Capturas de ejemplo
 
-Extrae la carpeta `issel-code-widgets` en `.agents/skills/` del proyecto o en tu carpeta personal de skills. Después invócala con `$issel-code-widgets`.
-
-Los ejemplos señalados con `dart-file` son archivos completos. Los fragmentos explicativos restantes indican su contexto. El repositorio de clientes de los ejemplos almacena datos en memoria; una integración real requiere el contrato del producto.
-
-Consulta las imágenes de [escritorio claro](images/desktop-light-v4.png), [móvil oscuro](images/mobile-dark.png) y [galería de componentes](images/widgets.png). Úsalas como material ilustrativo; los constructores y el código del paquete definen el comportamiento.
+Consulta un [directorio de clientes](images/desktop-light-v4.png), un [formulario con validación](images/formulario-validacion.png), un [menú de escritorio anclado](images/escritorio-menu-anclado.png) y el [selector de tema en móvil](images/mobile-dark.png).

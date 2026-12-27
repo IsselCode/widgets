@@ -91,7 +91,7 @@
     "source": "assets/referencia/widgets/issel-dropdown2.md",
     "route": "componentes/issel-dropdown2",
     "title": "IsselDropdown2",
-    "description": "Dropdown integrado con FormField<T> para validar una selección.",
+    "description": "Selector desplegable con validación de formulario.",
     "sidebarTitle": "IsselDropdown2",
     "category": "Formularios"
   },
@@ -235,7 +235,7 @@
     "source": "assets/referencia/widgets/issel-text-form-field.md",
     "route": "componentes/issel-text-form-field",
     "title": "IsselTextFormField",
-    "description": "Campo de texto integrado con FormField<String> y un TextField interno.",
+    "description": "Campo para texto, correo o contraseña con validación de formulario.",
     "sidebarTitle": "IsselTextFormField",
     "category": "Formularios"
   },
@@ -299,38 +299,45 @@
     "sidebarTitle": "Arquitectura"
   },
   {
+    "source": "assets/guia/10-datos-y-filtros.md",
+    "route": "guia/datos-y-filtros",
+    "title": "Muestra datos y agrega filtros",
+    "description": "Muestra registros en tablas, agrega filtros y presenta el estado de la consulta.",
+    "sidebarTitle": "Datos y filtros"
+  },
+  {
     "source": "assets/guia/07-escritorio.md",
     "route": "guia/escritorio",
     "title": "Escritorio y adaptación móvil",
-    "description": "Compón caption, menú y breadcrumbs con adaptación móvil.",
+    "description": "Organiza secciones con un menú lateral que se adapta al ancho y conserva el contexto al navegar.",
     "sidebarTitle": "Escritorio"
   },
   {
     "source": "assets/guia/08-formularios-y-estados.md",
     "route": "guia/formularios-y-estados",
-    "title": "Formularios, selección y estados",
-    "description": "Integra validación, selección, carga, errores y guardado.",
-    "sidebarTitle": "Formularios y estados"
+    "title": "Crea formularios con validación",
+    "description": "Crea formularios con campos, selección, validación y mensajes de guardado.",
+    "sidebarTitle": "Formularios"
   },
   {
     "source": "assets/guia/02-instalacion.md",
     "route": "guia/instalacion",
     "title": "Instalación y compatibilidad",
-    "description": "Agrega el paquete, elige los imports y prepara la skill.",
+    "description": "Agrega Issel Code Widgets a tu proyecto Flutter y prepara su entorno.",
     "sidebarTitle": "Instalación"
   },
   {
     "source": "assets/guia/01-introduccion.md",
     "route": "guia/introduccion",
-    "title": "Qué son Issel Code Widgets y su skill",
-    "description": "Conoce el paquete Flutter, la skill y cómo se complementan.",
+    "title": "Conoce Issel Code Widgets",
+    "description": "Conoce qué puedes crear con los componentes Flutter de Issel Code Widgets.",
     "sidebarTitle": "Introducción"
   },
   {
     "source": "assets/guia/06-navegacion.md",
     "route": "guia/navegacion",
     "title": "Navegación con IsselNavigationService",
-    "description": "Gestiona rutas, resultados tipados y retroceso.",
+    "description": "Abre detalles, vuelve a una sección y recupera selecciones de otras pantallas.",
     "sidebarTitle": "Navegación"
   },
   {
@@ -343,9 +350,9 @@
   {
     "source": "assets/guia/05-tema-y-configuracion.md",
     "route": "guia/tema-y-configuracion",
-    "title": "Tema, configuración y patrón visual",
-    "description": "Configura paletas, tipografía, superficies y apariencia.",
-    "sidebarTitle": "Tema y configuración"
+    "title": "Adapta la apariencia de tu app",
+    "description": "Comparte colores y tipografía entre tus pantallas y ofrece modos claro, oscuro y del sistema.",
+    "sidebarTitle": "Apariencia"
   },
   {
     "source": "assets/guia/03-uso-de-la-skill.md",

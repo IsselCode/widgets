@@ -1,4 +1,10 @@
-# Tema, configuración y patrón visual
+# Adapta la apariencia de tu app
+
+Comparte los colores y la tipografía entre formularios, menús, tablas y botones. Puedes integrar los controles con el tema que ya utiliza tu app o empezar con las paletas de Issel Code Widgets.
+
+Desde una pantalla de apariencia puedes ofrecer **Claro**, **Oscuro** y **Sistema**. En el modo Sistema, la app sigue la preferencia del dispositivo. Puedes guardar la opción elegida con el almacenamiento de tu proyecto para recuperarla al volver a abrirlo. [Selector de tema](../referencia/widgets/issel-theme-selector.md)
+
+![Pantalla móvil de Apariencia que muestra los modos Sistema, Claro y Oscuro, con Oscuro seleccionado.](../images/mobile-dark.png)
 
 ## Un punto de configuración
 
